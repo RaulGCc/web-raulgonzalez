@@ -26,7 +26,6 @@ const es: Content = {
     lead: 'Del hardware y las redes a las aplicaciones. Construyo software que trabaja en tiempo real y automatizo todo lo que se repite.',
     ctaProjects: 'Ver proyectos',
     ctaContact: 'Hablemos',
-    portraitHint: 'Pasa el ratón por la foto',
     portraitAlt: 'Foto de Raúl González',
     pause: 'Pausar la cinta',
     play: 'Reanudar la cinta',

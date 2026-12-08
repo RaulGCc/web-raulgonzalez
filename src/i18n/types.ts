@@ -55,7 +55,6 @@ export interface Content {
     lead: string;
     ctaProjects: string;
     ctaContact: string;
-    portraitHint: string;
     portraitAlt: string;
     pause: string;
     play: string;

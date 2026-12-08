@@ -26,7 +26,6 @@ const en: Content = {
     lead: 'From hardware and networks to applications. I build software that works in real time and automate everything that repeats.',
     ctaProjects: 'See projects',
     ctaContact: "Let's talk",
-    portraitHint: 'Hover over the photo',
     portraitAlt: 'Photo of Raúl González',
     pause: 'Pause the ticker',
     play: 'Resume the ticker',

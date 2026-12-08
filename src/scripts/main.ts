@@ -1,6 +1,5 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { initLens } from './lens';
 import { initCarousel } from './carousel';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -207,8 +206,6 @@ slogan();
 easterEgg();
 const edu = $('#edu');
 if (edu) initCarousel(edu);
-const pic = $('#pic');
-if (pic) initLens(pic);
 
 // Recalcula las posiciones de scroll cuando ya han cargado fuentes e imágenes
 addEventListener('load', () => ScrollTrigger.refresh());
