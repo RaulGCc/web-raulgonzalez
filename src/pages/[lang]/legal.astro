@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { getContent, langs, type Lang } from '../../i18n';
+
+export function getStaticPaths() {
+  return langs.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const t = getContent(lang);
+const es = lang === 'es';
+---
+<Base lang={lang} title={`${t.ui.legal} · Raúl González`} description={t.ui.legal} path="legal/">
+  <a class="skip" href="#contenido">{t.ui.skip}</a>
+  <Header t={t} path="legal/" />
+  <main id="contenido" class="band">
+    <article class="wrap legal">
+      <h1>{t.ui.legal}</h1>
+      {es ? (
+        <>
+          <h2>Titular</h2>
+          <p>Esta web es el portfolio personal de Raúl González Casis (Logroño, La Rioja). Contacto: <a href="mailto:r.gonzalez.casis@gmail.com">r.gonzalez.casis@gmail.com</a>.</p>
+          <p>Es una web personal sin actividad comercial. Su contenido (textos, fotos y logo) pertenece a su autor salvo que se indique lo contrario. Los logotipos de tecnologías pertenecen a sus respectivos propietarios y se muestran solo con fines informativos.</p>
+          <h2>Privacidad</h2>
+          <p>Esta web no usa cookies, ni herramientas de analítica, ni formularios. No recoge ni guarda datos personales de quien la visita.</p>
+          <p>El alojamiento (Cloudflare Pages) puede registrar datos técnicos de acceso, como la dirección IP, para servir la página y protegerla de ataques, según su propia política de privacidad.</p>
+          <p>Si escribes por email, tus datos solo se usarán para responderte y no se cederán a terceros. Puedes pedir su borrado escribiendo a la misma dirección.</p>
+          <h2>Imágenes de terceras personas</h2>
+          <p>En algunas fotos aparecen otras personas. Si apareces y prefieres que se retire una foto, escribe al email de arriba y se quitará.</p>
+        </>
+      ) : (
+        <>
+          <h2>Owner</h2>
+          <p>This website is the personal portfolio of Raúl González Casis (Logroño, La Rioja, Spain). Contact: <a href="mailto:r.gonzalez.casis@gmail.com">r.gonzalez.casis@gmail.com</a>.</p>
+          <p>It is a personal, non-commercial website. Its content (text, photos and logo) belongs to its author unless stated otherwise. Technology logos belong to their respective owners and are shown for information only.</p>
+          <h2>Privacy</h2>
+          <p>This website uses no cookies, no analytics and no forms. It does not collect or store visitors' personal data.</p>
+          <p>The hosting provider (Cloudflare Pages) may log technical access data, such as the IP address, to serve the page and protect it from attacks, under its own privacy policy.</p>
+          <p>If you write by email, your data will only be used to reply to you and will not be shared. You can ask for it to be deleted at the same address.</p>
+          <h2>Photos of other people</h2>
+          <p>Some photos show other people. If you appear in one and would like it removed, email the address above and it will be taken down.</p>
+        </>
+      )}
+      <p><a class="btn" href={`/${lang}/`}>← Raúl González</a></p>
+    </article>
+  </main>
+  <Footer t={t} />
+</Base>
+
+<style>
+  .legal { max-width: 760px; padding-top: 60px; }
+  h1 { font: 800 clamp(34px, 5vw, 56px)/1 var(--hd); font-stretch: 115%; margin: 0 0 24px; }
+  .legal h2 { font-size: clamp(22px, 3vw, 28px); margin: 36px 0 10px; letter-spacing: 0; }
+  .legal p { color: #c3cdea; }
+  .legal a:not(.btn) { color: var(--acc2); }
+</style>

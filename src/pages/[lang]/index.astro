@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import Loader from '../../components/Loader.astro';
+import Header from '../../components/Header.astro';
+import Hero from '../../components/Hero.astro';
+import About from '../../components/About.astro';
+import Tech from '../../components/Tech.astro';
+import Experience from '../../components/Experience.astro';
+import Education from '../../components/Education.astro';
+import Projects from '../../components/Projects.astro';
+import Hobbies from '../../components/Hobbies.astro';
+import Contact from '../../components/Contact.astro';
+import Footer from '../../components/Footer.astro';
+import { getContent, langs, type Lang } from '../../i18n';
+
+export function getStaticPaths() {
+  return langs.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const t = getContent(lang);
+---
+<Base lang={lang} title={t.meta.title} description={t.meta.description}>
+  <a class="skip" href="#contenido">{t.ui.skip}</a>
+  <Loader />
+  <Header t={t} />
+  <main id="contenido" data-egg={t.ui.egg}>
+    <Hero t={t} />
+    <About t={t} />
+    <Tech t={t} />
+    <Experience t={t} />
+    <Education t={t} />
+    <Projects t={t} />
+    <Hobbies t={t} />
+    <Contact t={t} />
+  </main>
+  <Footer t={t} />
+  <script>
+    import '../../scripts/main';
+  </script>
+</Base>

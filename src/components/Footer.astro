@@ -1,0 +1,17 @@
+---
+import type { Content } from '../i18n';
+interface Props { t: Content }
+const { t } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer>
+  <span>© {year} Raúl González Casis</span>
+  <a href={`/${t.lang}/legal/`}>{t.ui.legal}</a>
+  <span>{t.ui.builtWith}</span>
+</footer>
+
+<style>
+  footer { border-top: 1px solid var(--line); padding: 22px var(--gut); display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; color: var(--mut); font-size: 14px; }
+  a { color: var(--mut); }
+  a:hover { color: #fff; }
+</style>

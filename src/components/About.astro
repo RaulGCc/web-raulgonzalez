@@ -1,0 +1,32 @@
+---
+import type { Content } from '../i18n';
+interface Props { t: Content }
+const { t } = Astro.props;
+---
+<section class="band" id="sobre-mi">
+  <div class="wrap">
+    <h2 class="rv">{t.titles.about}</h2>
+    <div class="about">
+      <p class="big rv" set:html={t.about.html} />
+      <div class="stats rv">
+        {t.about.stats.map((s) => (
+          <div class="stat">
+            <b data-count={s.value} data-suffix={s.suffix ?? ''}>{s.suffix ? `+${s.value}${s.suffix}` : s.value}</b>
+            <span>{s.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 5vw; align-items: end; }
+  .big { font: 500 clamp(20px, 2.3vw, 28px)/1.45 var(--tx); margin: 0; }
+  .big :global(em) { font-style: normal; color: var(--acc2); }
+  .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .stat { border-top: 1px solid var(--acc); padding-top: 12px; }
+  .stat b { display: block; font: 800 clamp(34px, 4vw, 52px)/1 var(--hd); font-stretch: 115%; color: #fff; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--mut); font-size: 14px; }
+  @media (max-width: 900px) { .about { grid-template-columns: minmax(0, 1fr); } }
+</style>

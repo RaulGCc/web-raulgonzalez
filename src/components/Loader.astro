@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.webp';
+---
+<div id="ld" aria-hidden="true">
+  <div class="h t"></div><div class="h b"></div>
+  <Image src={logo} alt="" width={240} height={240} loading="eager" fetchpriority="high" />
+</div>
+
+<style>
+  #ld { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; }
+  .h { position: absolute; left: 0; right: 0; height: 50%; background: var(--bg); }
+  .t { top: 0; border-bottom: 1px solid var(--acc); }
+  .b { bottom: 0; }
+  #ld img { position: relative; width: min(200px, 46vw); height: auto; clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%); }
+  html:not(.js) #ld { display: none; }
+  @media (prefers-reduced-motion: reduce) { :global(html:not(.motion)) #ld { display: none; } }
+</style>

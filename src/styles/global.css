@@ -1,0 +1,53 @@
+/* Raúl González · portfolio
+   Idea: monitor de telemetría. Negro, azul eléctrico y cian del logo RG.
+   Tipos: Archivo (ancho variable) para titulares, Inter para texto. */
+:root {
+  color-scheme: dark;
+  --bg: #04060b;
+  --bg2: #080c18;
+  --line: #152040;
+  --ink: #eaf0ff;
+  --mut: #8c9abf;
+  --acc: #2f6bff;
+  --acc2: #5aa9ff;
+  --cyan: #22b8ff;
+  --hd: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --tx: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --gut: max(5vw, 16px);
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--tx); overflow-x: clip; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+:focus-visible { outline: 2px solid var(--acc2); outline-offset: 3px; border-radius: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 16px; top: -60px; z-index: 100; background: var(--acc); color: #fff; padding: 10px 16px; border-radius: 10px; text-decoration: none; }
+.skip:focus { top: 12px; }
+
+.band { padding: clamp(56px, 8vw, 120px) var(--gut); }
+.wrap { max-width: 1240px; margin: 0 auto; }
+h2 { font: 800 clamp(40px, 7vw, 96px)/.95 var(--hd); font-stretch: 118%; margin: 0 0 28px; letter-spacing: -.02em; text-wrap: balance; }
+h3 { font: 700 22px/1.2 var(--hd); font-stretch: 110%; margin: 0 0 8px; }
+.mut { color: var(--mut); }
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 99px; border: 1px solid var(--acc); color: #fff; background: transparent; font: 600 15px var(--tx); cursor: pointer; text-decoration: none; transition: background .25s, box-shadow .25s; }
+.btn:hover { background: var(--acc); box-shadow: 0 0 28px #2f6bff88; }
+.btn.solid { background: var(--acc); }
+.card { background: var(--bg2); border: 1px solid var(--line); border-radius: 18px; padding: 24px; transition: border-color .3s, transform .3s; }
+.card:hover { border-color: #2f6bff99; transform: translateY(-4px); }
+.tg { display: inline-block; font-size: 13px; color: var(--acc2); border: 1px solid #1e3a7a; border-radius: 99px; padding: 2px 10px; margin-bottom: 12px; }
+.ph { border: 1px dashed #2a3d72 !important; background: repeating-linear-gradient(135deg, #0a1022 0 12px, #0c142b 12px 24px); }
+.note { font-size: 13px; color: var(--mut); margin-top: 18px; }
+
+/* Revelado al hacer scroll: solo si hay JS (si no, todo visible) */
+html.js .rv { opacity: 0; transform: translateY(40px); }
+
+#toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 200px); visibility: hidden; background: #0f1f4a; border: 1px solid var(--acc); color: #fff; padding: 12px 18px; border-radius: 12px; z-index: 60; transition: transform .35s, visibility .35s; font-size: 15px; max-width: 90vw; }
+#toast.on { transform: translate(-50%, 0); visibility: visible; }
+.px { position: fixed; width: 8px; height: 8px; background: var(--acc2); z-index: 70; pointer-events: none; box-shadow: 0 0 8px var(--acc); transition: transform .8s cubic-bezier(.2, .8, .2, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.motion) { scroll-behavior: auto; }
+  html:not(.motion) *, html:not(.motion) *::before, html:not(.motion) *::after { animation: none !important; transition: none !important; }
+  html.js:not(.motion) .rv { opacity: 1; transform: none; }
+}

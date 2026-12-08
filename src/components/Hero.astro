@@ -1,0 +1,49 @@
+---
+import type { Content } from '../i18n';
+interface Props { t: Content }
+const { t } = Astro.props;
+---
+<section id="inicio">
+  <div>
+    <span class="chip"><span class="dot"></span>{t.ui.status}</span>
+    <h1 class="name"><span><i>Raúl</i></span><span><i>González</i></span></h1>
+    <p class="role">{t.ui.role}</p>
+    <p class="lead">{t.ui.lead}</p>
+    <div class="ctas">
+      <a class="btn solid" href="#proyectos">{t.ui.ctaProjects}</a>
+      <a class="btn" href="#contacto">{t.ui.ctaContact}</a>
+    </div>
+  </div>
+  <div class="pic">
+    <canvas id="cv" role="img" aria-label={t.ui.portraitAlt}></canvas>
+    <small>{t.ui.portraitHint}</small>
+  </div>
+  <div class="scrollhint" aria-hidden="true"><span>scroll</span><b></b></div>
+</section>
+
+<style>
+  #inicio { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: 3vw; padding: 110px var(--gut) 40px; position: relative; overflow: hidden; }
+  #inicio::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 50% at 75% 45%, #0f2a7a55, transparent 70%), repeating-linear-gradient(90deg, #ffffff06 0 1px, transparent 1px 80px), repeating-linear-gradient(0deg, #ffffff06 0 1px, transparent 1px 80px); }
+  .chip { display: inline-flex; align-items: center; gap: 10px; border: 1px solid #1e3a7a; border-radius: 99px; padding: 6px 14px; color: var(--acc2); font-size: 14px; background: #081430; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--acc2); box-shadow: 0 0 10px var(--acc2); animation: pl 1.6s infinite; }
+  @keyframes pl { 50% { opacity: .3; } }
+  .name { font: 900 clamp(44px, 6.3vw, 132px)/.9 var(--hd); font-stretch: 118%; letter-spacing: -.03em; margin: 18px 0; text-transform: uppercase; }
+  .name span { display: block; overflow: hidden; padding-top: .14em; margin-top: -.08em; }
+  .name i { display: block; font-style: normal; }
+  .name span:nth-child(2) i { color: transparent; -webkit-text-stroke: 2px var(--acc2); }
+  .role { font: 600 clamp(18px, 2vw, 24px) var(--tx); margin: 0 0 8px; }
+  .lead { max-width: 520px; color: var(--mut); margin: 0 0 26px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .pic { position: relative; height: min(78svh, 680px); }
+  .pic canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pic small { position: absolute; right: 6px; bottom: 0; color: var(--mut); font-size: 13px; }
+  .scrollhint { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); color: var(--mut); font-size: 13px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .scrollhint b { width: 1px; height: 34px; background: linear-gradient(var(--acc2), transparent); animation: sh 1.8s infinite; }
+  @keyframes sh { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+  @media (max-width: 900px) {
+    #inicio { grid-template-columns: minmax(0, 1fr); padding-top: 96px; }
+    .name { font-size: clamp(40px, 12.5vw, 110px); }
+    .pic { height: 44svh; order: -1; }
+    .pic small, .scrollhint { display: none; }
+  }
+</style>

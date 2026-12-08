@@ -1,0 +1,25 @@
+---
+import type { Content } from '../i18n';
+interface Props { t: Content }
+const { t } = Astro.props;
+const email = 'r.gonzalez.casis@gmail.com';
+---
+<section class="band" id="contacto">
+  <div class="wrap">
+    <h2 class="cta rv" set:html={t.titles.contact} />
+    <div class="cl">
+      <div class="card"><span class="mut">Email</span><a class="v" href={`mailto:${email}`}>{email}</a><button class="btn" type="button" id="cpy" data-email={email} data-ok={t.ui.copied} data-ko={t.ui.copyFail}>{t.ui.copy}</button></div>
+      <div class="card"><span class="mut">LinkedIn</span><span class="v">Raúl González Casis</span><a class="btn" href="https://www.linkedin.com/in/ra%C3%BAl-gonz%C3%A1lez-casis-9099bb34b/" target="_blank" rel="noopener noreferrer">{t.ui.openProfile}</a></div>
+      <div class="card"><span class="mut">GitHub</span><span class="v">RaulGCc</span><a class="btn" href="https://github.com/RaulGCc" target="_blank" rel="noopener noreferrer">{t.ui.seeCode}</a></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta { font: 900 clamp(36px, 10vw, 180px)/.85 var(--hd); font-stretch: 115%; text-transform: uppercase; margin: 0 0 34px; letter-spacing: -.03em; }
+  .cta :global(em) { font-style: normal; color: transparent; -webkit-text-stroke: 2px var(--acc2); }
+  .cl { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .card { display: flex; flex-direction: column; gap: 10px; }
+  .v { font: 600 17px var(--tx); overflow-wrap: anywhere; text-decoration: none; }
+  .card .btn { align-self: flex-start; min-height: 44px; }
+</style>

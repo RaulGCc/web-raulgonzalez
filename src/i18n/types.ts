@@ -1,0 +1,85 @@
+export type Lang = 'es' | 'en';
+
+export interface Experience {
+  year: string;
+  months: string;
+  badge: string;
+  company: string;
+  role: string;
+  bullets: string[];
+  highlight: string;
+}
+
+export interface Study {
+  title: string;
+  level: string;
+  place: string;
+  photoLabel: string;
+  /** Nombre del archivo en src/assets/ (sin ruta). Vacío = hueco para foto. */
+  photo?: string;
+}
+
+export interface Project {
+  title: string;
+  description: string;
+  stack: string[];
+  size: 'xl' | 'w' | 'n';
+  kind?: 'stats' | 'flow' | 'wip' | 'placeholder';
+  status?: string;
+}
+
+export interface Hobby {
+  title: string;
+  caption: string;
+  photo: string;
+  position: string;
+}
+
+export interface Content {
+  lang: Lang;
+  meta: { title: string; description: string };
+  nav: { id: string; label: string }[];
+  ui: {
+    skip: string;
+    menu: string;
+    close: string;
+    langLabel: string;
+    status: string;
+    role: string;
+    lead: string;
+    ctaProjects: string;
+    ctaContact: string;
+    portraitHint: string;
+    portraitAlt: string;
+    pause: string;
+    play: string;
+    seeAll: string;
+    copy: string;
+    copied: string;
+    copyFail: string;
+    openProfile: string;
+    seeCode: string;
+    egg: string;
+    legal: string;
+    builtWith: string;
+    inProgress: string;
+    views: string;
+    videos: string;
+    flow: [string, string, string, string];
+  };
+  titles: {
+    about: string;
+    tech: string;
+    experience: string;
+    education: string;
+    projects: string;
+    hobbies: string;
+    contact: string;
+  };
+  about: { html: string; stats: { value: number; suffix?: string; label: string }[] };
+  techGroups: string[];
+  experience: Experience[];
+  education: Study[];
+  projects: Project[];
+  hobbies: Hobby[];
+}

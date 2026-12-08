@@ -1,0 +1,24 @@
+---
+/** Incrusta el SVG del logo en tiempo de compilación (sin peticiones extra). */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+interface Props { icon: string }
+const { icon } = Astro.props;
+
+// Se ejecuta al compilar, desde la raíz del proyecto
+const root = process.cwd();
+const file = icon.startsWith('custom:')
+  ? join(root, 'src/icons', `${icon.slice(7)}.svg`)
+  : join(root, 'node_modules/devicon/icons', `${icon}.svg`);
+
+let svg = readFileSync(file, 'utf8')
+  .replace(/<\?xml[^>]*>/, '')
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .replace(/<title>[\s\S]*?<\/title>/, '')
+  .replace('<svg', '<svg aria-hidden="true" focusable="false"');
+// Los degradados del mismo SVG repetido en la cinta necesitan ids únicos
+const uid = Math.random().toString(36).slice(2, 8);
+svg = svg.replace(/id="([^"]+)"/g, `id="$1-${uid}"`).replace(/url\(#([^)]+)\)/g, `url(#$1-${uid})`).replace(/xlink:href="#([^"]+)"/g, `xlink:href="#$1-${uid}"`).replace(/href="#([^"]+)"/g, `href="#$1-${uid}"`);
+---
+<span class="lg" set:html={svg} />
