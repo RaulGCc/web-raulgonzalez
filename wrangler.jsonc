@@ -1,0 +1,9 @@
+// Publicación en Cloudflare Workers como web estática: sirve la carpeta dist que genera «npm run build».
+// _headers y _redirects de public/ se aplican igual que en Pages.
+{
+  "name": "raulgonzalez",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
