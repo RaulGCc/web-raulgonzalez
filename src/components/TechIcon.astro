@@ -3,8 +3,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-interface Props { icon: string }
-const { icon } = Astro.props;
+interface Props { icon: string; tone?: string }
+const { icon, tone } = Astro.props;
 
 // Se ejecuta al compilar, desde la raíz del proyecto
 const root = process.cwd();
@@ -17,8 +17,15 @@ let svg = readFileSync(file, 'utf8')
   .replace(/<!--[\s\S]*?-->/g, '')
   .replace(/<title>[\s\S]*?<\/title>/, '')
   .replace('<svg', '<svg aria-hidden="true" focusable="false"');
+// Logo de un solo color: todos los rellenos pasan a currentColor
+if (tone) {
+  svg = svg
+    .replace(/fill="(?!none)[^"]*"/g, 'fill="currentColor"')
+    .replace(/fill:\s*#[0-9a-fA-F]{3,8}/g, 'fill:currentColor')
+    .replace('<svg', '<svg fill="currentColor"');
+}
 // Los degradados del mismo SVG repetido en la cinta necesitan ids únicos
 const uid = Math.random().toString(36).slice(2, 8);
 svg = svg.replace(/id="([^"]+)"/g, `id="$1-${uid}"`).replace(/url\(#([^)]+)\)/g, `url(#$1-${uid})`).replace(/xlink:href="#([^"]+)"/g, `xlink:href="#$1-${uid}"`).replace(/href="#([^"]+)"/g, `href="#$1-${uid}"`);
 ---
-<span class="lg" set:html={svg} />
+<span class="lg" style={tone ? `color:${tone}` : undefined} set:html={svg} />
