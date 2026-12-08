@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import portrait from '../assets/retrato.webp';
+import pixel from '../assets/retrato-pixel.png';
 import type { Content } from '../i18n';
 interface Props { t: Content }
 const { t } = Astro.props;
@@ -18,7 +19,8 @@ const { t } = Astro.props;
   </div>
   <div class="pic" id="pic">
     <Image src={portrait} alt={t.ui.portraitAlt} widths={[420, 700]} sizes="(max-width: 900px) 80vw, 40vw" loading="eager" fetchpriority="high" class="photo" id="photo" />
-    <canvas id="cv" aria-hidden="true"></canvas>
+    <img src={pixel.src} width={pixel.width} height={pixel.height} alt="" aria-hidden="true" class="pix" decoding="async" />
+    <span class="ring" aria-hidden="true"></span>
     <small>{t.ui.portraitHint}</small>
   </div>
   <div class="scrollhint" aria-hidden="true"><span>scroll</span><b></b></div>
@@ -38,10 +40,16 @@ const { t } = Astro.props;
   .lead { max-width: 520px; color: var(--mut); margin: 0 0 26px; }
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
   .pic { position: relative; height: min(78svh, 680px); }
-  .pic canvas, .pic :global(.photo) { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .pic :global(.photo) { object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 0 1px #5aa9ff99) drop-shadow(0 0 24px #2f6bff55); transition: opacity .25s; }
+  /* Lente: alrededor del cursor se ve el personaje pixelado en lugar de la foto */
+  @property --r { syntax: '<length>'; inherits: true; initial-value: 0px; }
+  .pic { --x: 50%; --y: 40%; --r: 0px; transition: --r .45s cubic-bezier(.2, .8, .2, 1); cursor: crosshair; }
+  .pic:global(.on) { --r: clamp(90px, 11vw, 150px); }
+  .pic :global(.photo), .pix { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+  .pic :global(.photo) { filter: drop-shadow(0 0 1px #5aa9ff99) drop-shadow(0 0 24px #2f6bff55); }
+  .pix { image-rendering: pixelated; pointer-events: none; -webkit-mask: radial-gradient(circle var(--r) at var(--x) var(--y), #000 calc(100% - 2px), transparent); mask: radial-gradient(circle var(--r) at var(--x) var(--y), #000 calc(100% - 2px), transparent); }
+  .ring { position: absolute; left: var(--x); top: var(--y); width: calc(var(--r) * 2); height: calc(var(--r) * 2); transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid var(--cyan); box-shadow: 0 0 18px #22b8ff88, inset 0 0 18px #22b8ff44; pointer-events: none; opacity: 0; transition: opacity .3s; }
+  .pic:global(.on) .ring { opacity: 1; }
   .pic::after { content: ''; position: absolute; inset: auto 0 0; height: 18%; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
-  .pic canvas { pointer-events: none; }
   .pic small { position: absolute; right: 6px; bottom: 0; color: var(--mut); font-size: 13px; }
   .scrollhint { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); color: var(--mut); font-size: 13px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
   .scrollhint b { width: 1px; height: 34px; background: linear-gradient(var(--acc2), transparent); animation: sh 1.8s infinite; }

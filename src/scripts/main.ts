@@ -1,6 +1,6 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { initParticles } from './particles';
+import { initLens } from './lens';
 import { initCarousel } from './carousel';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -174,4 +174,4 @@ easterEgg();
 const edu = $('#edu');
 if (edu) initCarousel(edu);
 const pic = $('#pic');
-if (pic) initParticles(pic);
+if (pic) initLens(pic);
