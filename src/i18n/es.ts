@@ -109,12 +109,12 @@ const es: Content = {
   ],
   education: [
     {
-      title: 'Desarrollo de Aplicaciones Multiplataforma', level: 'Grado superior · en curso', place: 'Sagrado Corazón – Jesuitas, Logroño · 2025 – actualidad', photoLabel: 'Foto · Jesuitas Logroño',
+      title: 'Desarrollo de Aplicaciones Multiplataforma', level: 'Grado superior · en curso', place: 'Sagrado Corazón – Jesuitas, Logroño · 2025 – actualidad', photoLabel: 'Jesuitas Logroño', photo: 'estudios-jesuitas.webp',
       details: 'Técnico Superior en curso. Programación orientada a objetos, apps Android y de escritorio, bases de datos y acceso a datos. Las prácticas las hago en Welltech con una app de monitorización en tiempo real.',
       skills: ['Java', 'Kotlin', 'Android', 'SQL', 'XML'],
     },
     {
-      title: 'Sistemas Microinformáticos y Redes', level: 'Grado medio', place: 'Salesianos Los Boscos, Logroño · 2023 – 2025', photoLabel: 'Foto · Los Boscos',
+      title: 'Sistemas Microinformáticos y Redes', level: 'Grado medio', place: 'Salesianos Los Boscos, Logroño · 2023 – 2025', photoLabel: 'Graduación en Los Boscos', photo: 'estudios-boscos.webp',
       details: 'Montaje y reparación de equipos, instalación y administración de sistemas operativos, redes locales, servidores y seguridad informática. De aquí salieron mis prácticas en Joostech y el Erasmus+ en Italia.',
       skills: ['Redes', 'Windows Server', 'Linux', 'Hardware', 'Servidores'],
     },
@@ -146,13 +146,19 @@ const es: Content = {
       stack: ['Obsidian', 'Automatización', 'Servidor'],
     },
     {
-      title: 'Esta web', size: 'n',
+      title: 'AWS Jam Nacional · Final en Barcelona', size: 'w', kind: 'award', status: 'Competición · 2026',
+      figures: [{ value: '7.º', label: 'de 27 equipos' }, { value: 'Final', label: 'nacional' }],
+      description: 'Llegué con mi equipo de clase a la final nacional del AWS Jam en el Institut TIC de Barcelona: retos prácticos de cloud en AWS resueltos contrarreloj. Terminamos en el puesto 7 de 27 equipos.',
+      stack: ['AWS', 'Cloud', 'Trabajo en equipo'],
+    },
+    {
+      title: 'Esta web', size: 'w',
       description: 'Diseñada y programada por mí: animaciones con GSAP, bilingüe, accesible y rápida.',
       stack: ['Astro', 'TypeScript', 'GSAP'],
     },
     // TODO: sustituir por los proyectos reales del DAM
-    { title: 'Proyecto DAM 1', size: 'n', kind: 'placeholder', description: 'Pendiente: nombre, qué hace y tecnología.', stack: ['Kotlin'] },
-    { title: 'Proyecto DAM 2', size: 'n', kind: 'placeholder', description: 'Pendiente: nombre, qué hace y tecnología.', stack: ['Java'] },
+    { title: 'Proyecto DAM 1', size: 'w', kind: 'placeholder', description: 'Pendiente: nombre, qué hace y tecnología.', stack: ['Kotlin'] },
+    { title: 'Proyecto DAM 2', size: 'w', kind: 'placeholder', description: 'Pendiente: nombre, qué hace y tecnología.', stack: ['Java'] },
   ],
   hobbies: [
     { title: 'Fútbol sala', caption: 'Jugador del ADL, el equipo de mi pueblo', photo: 'futbol-adl.webp', position: 'center 45%' },

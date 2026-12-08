@@ -109,12 +109,12 @@ const en: Content = {
   ],
   education: [
     {
-      title: 'Multiplatform Application Development', level: 'Higher vocational degree · in progress', place: 'Sagrado Corazón – Jesuitas, Logroño · 2025 – present', photoLabel: 'Photo · Jesuitas Logroño',
+      title: 'Multiplatform Application Development', level: 'Higher vocational degree · in progress', place: 'Sagrado Corazón – Jesuitas, Logroño · 2025 – present', photoLabel: 'Jesuitas Logroño', photo: 'estudios-jesuitas.webp',
       details: 'Higher vocational degree in progress. Object-oriented programming, Android and desktop apps, databases and data access. My internship is at Welltech, building a real-time monitoring app.',
       skills: ['Java', 'Kotlin', 'Android', 'SQL', 'XML'],
     },
     {
-      title: 'IT Systems and Networks', level: 'Intermediate vocational degree', place: 'Salesianos Los Boscos, Logroño · 2023 – 2025', photoLabel: 'Photo · Los Boscos',
+      title: 'IT Systems and Networks', level: 'Intermediate vocational degree', place: 'Salesianos Los Boscos, Logroño · 2023 – 2025', photoLabel: 'Graduation at Los Boscos', photo: 'estudios-boscos.webp',
       details: 'Building and repairing computers, installing and running operating systems, local networks, servers and IT security. It led to my internship at Joostech and my Erasmus+ in Italy.',
       skills: ['Networking', 'Windows Server', 'Linux', 'Hardware', 'Servers'],
     },
@@ -146,12 +146,18 @@ const en: Content = {
       stack: ['Obsidian', 'Automation', 'Server'],
     },
     {
-      title: 'This website', size: 'n',
+      title: 'AWS Jam National Final · Barcelona', size: 'w', kind: 'award', status: 'Competition · 2026',
+      figures: [{ value: '7th', label: 'of 27 teams' }, { value: 'Final', label: 'national' }],
+      description: 'I reached the national final of the AWS Jam at Institut TIC de Barcelona with my class team: hands-on AWS cloud challenges against the clock. We finished 7th out of 27 teams.',
+      stack: ['AWS', 'Cloud', 'Teamwork'],
+    },
+    {
+      title: 'This website', size: 'w',
       description: 'Designed and built by me: GSAP animations, bilingual, accessible and fast.',
       stack: ['Astro', 'TypeScript', 'GSAP'],
     },
-    { title: 'DAM project 1', size: 'n', kind: 'placeholder', description: 'To fill in: name, what it does and stack.', stack: ['Kotlin'] },
-    { title: 'DAM project 2', size: 'n', kind: 'placeholder', description: 'To fill in: name, what it does and stack.', stack: ['Java'] },
+    { title: 'DAM project 1', size: 'w', kind: 'placeholder', description: 'To fill in: name, what it does and stack.', stack: ['Kotlin'] },
+    { title: 'DAM project 2', size: 'w', kind: 'placeholder', description: 'To fill in: name, what it does and stack.', stack: ['Java'] },
   ],
   hobbies: [
     { title: 'Futsal', caption: 'Player at ADL, my hometown team', photo: 'futbol-adl.webp', position: 'center 45%' },

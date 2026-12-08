@@ -27,8 +27,11 @@ export interface Project {
   description: string;
   stack: string[];
   size: 'xl' | 'w' | 'n';
-  kind?: 'stats' | 'flow' | 'wip' | 'placeholder';
+  kind?: 'stats' | 'flow' | 'wip' | 'placeholder' | 'award';
+  /** Etiqueta arriba de la tarjeta (p. ej. «Competición · 2026») */
   status?: string;
+  /** Cifras destacadas para las tarjetas de logro */
+  figures?: { value: string; label: string }[];
 }
 
 export interface Hobby {
