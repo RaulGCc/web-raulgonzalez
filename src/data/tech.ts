@@ -9,8 +9,6 @@ export const techGroups: Tech[][] = [
   [
     { name: 'Java', icon: 'java/java-original' },
     { name: 'Kotlin', icon: 'kotlin/kotlin-original' },
-    { name: 'C#', icon: 'csharp/csharp-plain', tone: '#b48ae8' },
-    { name: 'C++', icon: 'cplusplus/cplusplus-plain', tone: '#6aa7e6' },
     { name: 'Python', icon: 'python/python-original' },
     { name: 'JavaScript', icon: 'javascript/javascript-original' },
     { name: 'PHP', icon: 'php/php-original' },

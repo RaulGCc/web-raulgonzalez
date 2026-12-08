@@ -99,7 +99,7 @@ const es: Content = {
     {
       title: 'Desarrollo de Aplicaciones Multiplataforma', level: 'Grado superior · en curso', place: 'Sagrado Corazón – Jesuitas, Logroño · 2025 – actualidad', photoLabel: 'Foto · Jesuitas Logroño',
       details: 'Técnico Superior en curso. Programación orientada a objetos, apps Android y de escritorio, bases de datos y acceso a datos. Las prácticas las hago en Welltech con una app de monitorización en tiempo real.',
-      skills: ['Java', 'Kotlin', 'Android', 'C#', 'SQL', 'XML'],
+      skills: ['Java', 'Kotlin', 'Android', 'SQL', 'XML'],
     },
     {
       title: 'Sistemas Microinformáticos y Redes', level: 'Grado medio', place: 'Salesianos Los Boscos, Logroño · 2023 – 2025', photoLabel: 'Foto · Los Boscos',

@@ -99,7 +99,7 @@ const en: Content = {
     {
       title: 'Multiplatform Application Development', level: 'Higher vocational degree · in progress', place: 'Sagrado Corazón – Jesuitas, Logroño · 2025 – present', photoLabel: 'Photo · Jesuitas Logroño',
       details: 'Higher vocational degree in progress. Object-oriented programming, Android and desktop apps, databases and data access. My internship is at Welltech, building a real-time monitoring app.',
-      skills: ['Java', 'Kotlin', 'Android', 'C#', 'SQL', 'XML'],
+      skills: ['Java', 'Kotlin', 'Android', 'SQL', 'XML'],
     },
     {
       title: 'IT Systems and Networks', level: 'Intermediate vocational degree', place: 'Salesianos Los Boscos, Logroño · 2023 – 2025', photoLabel: 'Photo · Los Boscos',
