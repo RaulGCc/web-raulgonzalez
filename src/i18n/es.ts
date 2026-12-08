@@ -40,6 +40,12 @@ const es: Content = {
     legal: 'Aviso legal y privacidad',
     builtWith: 'Hecha con Astro, TypeScript y GSAP',
     inProgress: 'En desarrollo',
+    flip: 'Ver qué aprendí',
+    flipBack: 'Volver',
+    prev: 'Estudio anterior',
+    next: 'Estudio siguiente',
+    of: 'de',
+    eduHint: 'Arrastra o usa las flechas · pulsa la carta para darle la vuelta',
     views: 'visualizaciones',
     videos: 'vídeos generados',
     flow: ['Sensores', 'API tiempo real', 'Reglas', 'Alerta'],
@@ -90,10 +96,26 @@ const es: Content = {
     },
   ],
   education: [
-    { title: 'Desarrollo de Aplicaciones Multiplataforma', level: 'Grado superior · en curso', place: 'Sagrado Corazón – Jesuitas, Logroño · 2025 – actualidad', photoLabel: 'Foto · Jesuitas Logroño' },
-    { title: 'Sistemas Microinformáticos y Redes', level: 'Grado medio', place: 'Salesianos Los Boscos, Logroño · 2023 – 2025', photoLabel: 'Foto · Los Boscos' },
-    { title: 'Prevención de riesgos laborales', level: 'Formación complementaria · 50 h', place: 'Los Boscos, Logroño · 2023 – 2024', photoLabel: 'Foto · curso de PRL' },
-    { title: 'Idiomas y otros', level: 'Español nativo · Inglés nivel medio', place: 'Permiso de conducir B', photoLabel: 'Erasmus en Imola', photo: 'itoo-imola.webp' },
+    {
+      title: 'Desarrollo de Aplicaciones Multiplataforma', level: 'Grado superior · en curso', place: 'Sagrado Corazón – Jesuitas, Logroño · 2025 – actualidad', photoLabel: 'Foto · Jesuitas Logroño',
+      details: 'Técnico Superior en curso. Programación orientada a objetos, apps Android y de escritorio, bases de datos y acceso a datos. Las prácticas las hago en Welltech con una app de monitorización en tiempo real.',
+      skills: ['Java', 'Kotlin', 'Android', 'C#', 'SQL', 'XML'],
+    },
+    {
+      title: 'Sistemas Microinformáticos y Redes', level: 'Grado medio', place: 'Salesianos Los Boscos, Logroño · 2023 – 2025', photoLabel: 'Foto · Los Boscos',
+      details: 'Montaje y reparación de equipos, instalación y administración de sistemas operativos, redes locales, servidores y seguridad informática. De aquí salieron mis prácticas en Joostech y el Erasmus+ en Italia.',
+      skills: ['Redes', 'Windows Server', 'Linux', 'Hardware', 'Servidores'],
+    },
+    {
+      title: 'Prevención de riesgos laborales', level: 'Formación complementaria · 50 h', place: 'Los Boscos, Logroño · 2023 – 2024', photoLabel: 'Foto · curso de PRL',
+      details: 'Curso de 50 horas sobre prevención de riesgos en el puesto de trabajo: identificar peligros, trabajar con seguridad y saber cómo actuar ante un accidente.',
+      skills: ['Seguridad laboral', '50 horas'],
+    },
+    {
+      title: 'Idiomas y otros', level: 'Español nativo · Inglés nivel medio', place: 'Permiso de conducir B', photoLabel: 'Erasmus en Imola', photo: 'itoo-imola.webp',
+      details: 'Español nativo e inglés de nivel medio, que usé a diario trabajando en Italia durante el Erasmus+ en iToo. Tengo permiso de conducir B.',
+      skills: ['Español nativo', 'Inglés medio', 'Erasmus+ Italia', 'Permiso B'],
+    },
   ],
   projects: [
     {

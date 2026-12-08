@@ -15,6 +15,9 @@ export interface Study {
   level: string;
   place: string;
   photoLabel: string;
+  /** Texto que aparece al dar la vuelta a la carta */
+  details: string;
+  skills: string[];
   /** Nombre del archivo en src/assets/ (sin ruta). Vacío = hueco para foto. */
   photo?: string;
 }
@@ -63,6 +66,12 @@ export interface Content {
     legal: string;
     builtWith: string;
     inProgress: string;
+    flip: string;
+    flipBack: string;
+    prev: string;
+    next: string;
+    of: string;
+    eduHint: string;
     views: string;
     videos: string;
     flow: [string, string, string, string];

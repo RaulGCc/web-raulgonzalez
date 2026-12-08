@@ -40,6 +40,12 @@ const en: Content = {
     legal: 'Legal notice and privacy',
     builtWith: 'Built with Astro, TypeScript and GSAP',
     inProgress: 'In progress',
+    flip: 'What I learned',
+    flipBack: 'Back',
+    prev: 'Previous study',
+    next: 'Next study',
+    of: 'of',
+    eduHint: 'Drag or use the arrows · tap the card to flip it',
     views: 'views',
     videos: 'videos generated',
     flow: ['Sensors', 'Real-time API', 'Rules', 'Alert'],
@@ -90,10 +96,26 @@ const en: Content = {
     },
   ],
   education: [
-    { title: 'Multiplatform Application Development', level: 'Higher vocational degree · in progress', place: 'Sagrado Corazón – Jesuitas, Logroño · 2025 – present', photoLabel: 'Photo · Jesuitas Logroño' },
-    { title: 'IT Systems and Networks', level: 'Intermediate vocational degree', place: 'Salesianos Los Boscos, Logroño · 2023 – 2025', photoLabel: 'Photo · Los Boscos' },
-    { title: 'Occupational risk prevention', level: 'Complementary training · 50 h', place: 'Los Boscos, Logroño · 2023 – 2024', photoLabel: 'Photo · safety course' },
-    { title: 'Languages and more', level: 'Native Spanish · Intermediate English', place: 'Driving licence (B)', photoLabel: 'Erasmus in Imola', photo: 'itoo-imola.webp' },
+    {
+      title: 'Multiplatform Application Development', level: 'Higher vocational degree · in progress', place: 'Sagrado Corazón – Jesuitas, Logroño · 2025 – present', photoLabel: 'Photo · Jesuitas Logroño',
+      details: 'Higher vocational degree in progress. Object-oriented programming, Android and desktop apps, databases and data access. My internship is at Welltech, building a real-time monitoring app.',
+      skills: ['Java', 'Kotlin', 'Android', 'C#', 'SQL', 'XML'],
+    },
+    {
+      title: 'IT Systems and Networks', level: 'Intermediate vocational degree', place: 'Salesianos Los Boscos, Logroño · 2023 – 2025', photoLabel: 'Photo · Los Boscos',
+      details: 'Building and repairing computers, installing and running operating systems, local networks, servers and IT security. It led to my internship at Joostech and my Erasmus+ in Italy.',
+      skills: ['Networking', 'Windows Server', 'Linux', 'Hardware', 'Servers'],
+    },
+    {
+      title: 'Occupational risk prevention', level: 'Complementary training · 50 h', place: 'Los Boscos, Logroño · 2023 – 2024', photoLabel: 'Photo · safety course',
+      details: 'A 50-hour course on workplace risk prevention: spotting hazards, working safely and knowing how to act after an accident.',
+      skills: ['Workplace safety', '50 hours'],
+    },
+    {
+      title: 'Languages and more', level: 'Native Spanish · Intermediate English', place: 'Driving licence (B)', photoLabel: 'Erasmus in Imola', photo: 'itoo-imola.webp',
+      details: 'Native Spanish and intermediate English, which I used every day working in Italy during my Erasmus+ at iToo. I hold a B driving licence.',
+      skills: ['Native Spanish', 'Intermediate English', 'Erasmus+ Italy', 'B licence'],
+    },
   ],
   projects: [
     {

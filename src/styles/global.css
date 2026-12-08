@@ -1,6 +1,6 @@
 /* Raúl González · portfolio
    Idea: monitor de telemetría. Negro, azul eléctrico y cian del logo RG.
-   Tipos: Archivo (ancho variable) para titulares, Inter para texto. */
+   Tipos: Chakra Petch (técnica, como las pistas del logo) para titulares, Inter para texto. */
 :root {
   color-scheme: dark;
   --bg: #04060b;
@@ -11,7 +11,7 @@
   --acc: #2f6bff;
   --acc2: #5aa9ff;
   --cyan: #22b8ff;
-  --hd: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --hd: 'Chakra Petch', system-ui, sans-serif;
   --tx: 'Inter Variable', 'Inter', system-ui, sans-serif;
   --gut: max(5vw, 16px);
 }
@@ -27,8 +27,8 @@ img { max-width: 100%; display: block; }
 
 .band { padding: clamp(56px, 8vw, 120px) var(--gut); }
 .wrap { max-width: 1240px; margin: 0 auto; }
-h2 { font: 800 clamp(40px, 7vw, 96px)/.95 var(--hd); font-stretch: 118%; margin: 0 0 28px; letter-spacing: -.02em; text-wrap: balance; }
-h3 { font: 700 22px/1.2 var(--hd); font-stretch: 110%; margin: 0 0 8px; }
+h2 { font: 800 clamp(40px, 7vw, 96px)/.95 var(--hd); margin: 0 0 28px; letter-spacing: -.01em; text-wrap: balance; }
+h3 { font: 700 22px/1.2 var(--hd); margin: 0 0 8px; }
 .mut { color: var(--mut); }
 .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 99px; border: 1px solid var(--acc); color: #fff; background: transparent; font: 600 15px var(--tx); cursor: pointer; text-decoration: none; transition: background .25s, box-shadow .25s; }
 .btn:hover { background: var(--acc); box-shadow: 0 0 28px #2f6bff88; }

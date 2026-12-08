@@ -1,6 +1,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initParticles } from './particles';
+import { initCarousel } from './carousel';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -170,5 +171,7 @@ menu();
 ticker();
 copyEmail();
 easterEgg();
+const edu = $('#edu');
+if (edu) initCarousel(edu);
 const cv = $<HTMLCanvasElement>('#cv');
 if (cv) initParticles(cv, reduced);

@@ -6,36 +6,92 @@ interface Props { t: Content }
 const { t } = Astro.props;
 const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/*.{webp,jpg,jpeg,png}', { eager: true });
 const photo = (name?: string) => (name ? photos[`../assets/${name}`]?.default : undefined);
+const n = t.education.length;
 ---
 <section class="band" id="estudios">
   <div class="wrap">
     <h2 class="rv">{t.titles.education}</h2>
-    <div class="grid">
-      {t.education.map((e) => {
-        const img = photo(e.photo);
-        return (
-          <article class="card rv">
-            {img
-              ? <div class="eph"><Image src={img} alt={e.photoLabel} widths={[360, 640]} sizes="(max-width: 560px) 92vw, (max-width: 1000px) 46vw, 300px" style="object-position:center 25%" /></div>
-              : <div class="eph ph"><span>{e.photoLabel}</span></div>}
-            <span class="tg">{e.level}</span>
-            <h3>{e.title}</h3>
-            <p class="mut">{e.place}</p>
-          </article>
-        );
-      })}
+  </div>
+  <div class="car" id="edu" aria-roledescription="carrusel" aria-label={t.titles.education} data-of={t.ui.of}>
+    <div class="stage">
+      <ul class="ring">
+        {t.education.map((e, i) => {
+          const img = photo(e.photo);
+          return (
+            <li class="ec" data-i={i} aria-roledescription="diapositiva" aria-label={`${i + 1} ${t.ui.of} ${n}: ${e.title}`}>
+              <div class="flip">
+                <div class="face front">
+                  {img
+                    ? <Image src={img} alt={e.photoLabel} widths={[360, 640]} sizes="320px" class="ph-img" style="object-position:center 25%" />
+                    : <div class="ph slot"><span>{e.photoLabel}</span></div>}
+                  <div class="info">
+                    <span class="tag">{e.level}</span>
+                    <h3>{e.title}</h3>
+                    <p class="place">{e.place}</p>
+                    <button class="turn" type="button" aria-expanded="false" data-flip>{t.ui.flip} <span aria-hidden="true">↻</span></button>
+                  </div>
+                </div>
+                <div class="face back">
+                  <h3>{e.title}</h3>
+                  <p class="det">{e.details}</p>
+                  <ul class="sk">{e.skills.map((s) => <li>{s}</li>)}</ul>
+                  <button class="turn" type="button" data-flip>← {t.ui.flipBack}</button>
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
     </div>
+    <div class="ctrl">
+      <button class="nav" type="button" data-prev aria-label={t.ui.prev}>←</button>
+      <div class="dots">
+        {t.education.map((e, i) => <button type="button" data-dot={i} aria-label={e.title}></button>)}
+      </div>
+      <button class="nav" type="button" data-next aria-label={t.ui.next}>→</button>
+    </div>
+    <p class="hint">{t.ui.eduHint}</p>
+    <p class="sr-only" aria-live="polite" data-live></p>
   </div>
 </section>
 
 <style>
-  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  .eph { aspect-ratio: 16/10; border-radius: 12px; margin: -8px -8px 16px; display: grid; place-items: center; overflow: hidden; position: relative; }
-  .eph span { font-size: 13px; color: #5f74ad; display: flex; align-items: center; gap: 8px; }
-  .eph span::before { content: ''; width: 18px; height: 14px; border: 2px solid currentColor; border-radius: 3px; }
-  .eph :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
-  .card:hover .eph :global(img) { transform: scale(1.05); }
-  .mut { margin: 0; }
-  @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 560px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  .car { --w: clamp(270px, 26vw, 330px); --h: calc(var(--w) * 1.5); position: relative; }
+  .stage { position: relative; height: calc(var(--h) + 40px); perspective: 1400px; overflow: hidden; touch-action: pan-y; user-select: none; }
+  .ring { list-style: none; margin: 0; padding: 0; position: relative; height: 100%; transform-style: preserve-3d; }
+  .ec { position: absolute; left: 50%; top: 20px; width: var(--w); height: var(--h); margin-left: calc(var(--w) / -2); transform-style: preserve-3d; transition: transform .75s cubic-bezier(.2, .8, .2, 1), opacity .5s, filter .5s; cursor: pointer; }
+  .flip { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.3, .7, .2, 1); }
+  .ec:global(.flipped) .flip { transform: rotateY(180deg); }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: var(--bg2); }
+  .ec:global(.active) .face { border-color: #2f6bff99; box-shadow: 0 30px 60px -20px #000, 0 0 40px -10px #2f6bff66; }
+  .front :global(.ph-img), .slot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .slot { display: grid; place-items: start center; padding-top: 32%; border-radius: 22px; }
+  .slot span { font-size: 13px; color: #5f74ad; display: flex; align-items: center; gap: 8px; }
+  .slot span::before { content: ''; width: 18px; height: 14px; border: 2px solid currentColor; border-radius: 3px; }
+  .info { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 16px; border-radius: 16px; background: #04060bdd; backdrop-filter: blur(8px); border: 1px solid #ffffff10; }
+  .tag { display: inline-block; font: 600 12px var(--hd); letter-spacing: .04em; text-transform: uppercase; color: var(--cyan); margin-bottom: 6px; }
+  h3 { font: 700 21px/1.15 var(--hd); margin: 0 0 6px; }
+  .place { font-size: 13px; color: var(--mut); margin: 0 0 10px; }
+  .turn { background: none; border: 0; padding: 0; min-height: 32px; color: var(--acc2); font: 600 14px var(--tx); cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+  .turn:hover { color: #fff; }
+  .back { transform: rotateY(180deg); background: linear-gradient(160deg, #0f1f4a, #060a16 75%); padding: 22px 20px 16px; display: flex; flex-direction: column; justify-content: flex-start; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #2f6bff66 transparent; }
+  .back h3 { font-size: 19px; }
+  .det { color: #d3dcf5; font-size: 14px; line-height: 1.5; margin: 4px 0 14px; }
+  .sk { list-style: none; margin: 0 0 auto; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .sk li { font-size: 12px; color: #cfe0ff; border: 1px solid #2f6bff66; border-radius: 99px; padding: 3px 10px; }
+  .back .turn { margin-top: 16px; align-self: flex-start; }
+  .ctrl { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 18px; }
+  .nav { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: #0a1022; color: var(--ink); font-size: 18px; cursor: pointer; transition: border-color .25s, background .25s; }
+  .nav:hover { border-color: var(--acc); background: #0f1f4a; }
+  .dots { display: flex; gap: 6px; }
+  .dots button { width: 28px; height: 28px; border: 0; background: none; cursor: pointer; padding: 0; display: grid; place-items: center; }
+  .dots button::before { content: ''; width: 8px; height: 8px; border-radius: 99px; background: #2a3b6e; transition: width .3s, background .3s; }
+  .dots button[aria-current='true']::before { width: 24px; background: var(--acc2); }
+  .hint { text-align: center; color: var(--mut); font-size: 13px; margin: 10px 0 0; }
+  /* Sin JavaScript: las cartas se ven en rejilla */
+  :global(html:not(.js)) .stage { height: auto; perspective: none; overflow: visible; padding: 0 var(--gut); }
+  :global(html:not(.js)) .ring { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; max-width: 1240px; margin: 0 auto; }
+  :global(html:not(.js)) .ec { position: relative; left: auto; top: auto; margin: 0; width: auto; }
+  :global(html:not(.js)) .ctrl, :global(html:not(.js)) .hint, :global(html:not(.js)) .turn { display: none; }
+  @media (max-width: 600px) { .car { --w: min(74vw, 300px); } }
 </style>

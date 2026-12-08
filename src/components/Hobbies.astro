@@ -29,7 +29,7 @@ const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/*.{webp,j
   figure :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.85); transition: transform .8s cubic-bezier(.2, .8, .2, 1), filter .5s; }
   figure:hover :global(img) { transform: scale(1.05); filter: saturate(1.05); }
   figure::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 45%, #04060bee); pointer-events: none; }
-  figcaption { position: absolute; left: 16px; bottom: 14px; right: 16px; z-index: 1; font: 700 22px var(--hd); font-stretch: 112%; }
+  figcaption { position: absolute; left: 16px; bottom: 14px; right: 16px; z-index: 1; font: 700 22px var(--hd); }
   figcaption small { display: block; font: 400 13px var(--tx); color: var(--mut); }
   @media (max-width: 900px) {
     .hb { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 170px; }
