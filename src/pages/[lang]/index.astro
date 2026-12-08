@@ -10,6 +10,7 @@ import Education from '../../components/Education.astro';
 import Projects from '../../components/Projects.astro';
 import Hobbies from '../../components/Hobbies.astro';
 import Contact from '../../components/Contact.astro';
+import Slogan from '../../components/Slogan.astro';
 import Footer from '../../components/Footer.astro';
 import { getContent, langs, type Lang } from '../../i18n';
 
@@ -31,6 +32,7 @@ const t = getContent(lang);
     <Education t={t} />
     <Projects t={t} />
     <Hobbies t={t} />
+    <Slogan t={t} />
     <Contact t={t} />
   </main>
   <Footer t={t} />

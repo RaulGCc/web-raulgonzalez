@@ -1,0 +1,27 @@
+---
+import type { Content } from '../i18n';
+interface Props { t: Content }
+const { t } = Astro.props;
+const { lead, accent } = t.slogan;
+// Cada letra va en su propio <span>; al descifrar, el símbolo se dibuja encima sin mover el texto
+const chars = (s: string) => [...s].map((c) => (c === ' ' ? ' ' : c));
+---
+<section class="slogan" aria-label={`${lead} ${accent}`}>
+  <p class="txt" id="slogan" aria-hidden="true">
+    <span class="line">{chars(lead).map((c) => <span class="ch">{c}</span>)}</span>
+    <span class="line acc">{chars(accent).map((c) => <span class="ch">{c}</span>)}<span class="caret"></span></span>
+  </p>
+</section>
+
+<style>
+  .slogan { padding: clamp(64px, 10vw, 150px) var(--gut); border-block: 1px solid var(--line); background: radial-gradient(60% 80% at 50% 50%, #0c1a44, transparent 70%); text-align: center; overflow: hidden; }
+  .txt { margin: 0 auto; max-width: 1240px; font: 700 clamp(36px, 7.2vw, 120px)/1.02 var(--hd); text-transform: uppercase; letter-spacing: .01em; }
+  .line { display: block; }
+  .ch { display: inline-block; position: relative; }
+  .acc { color: var(--cyan); text-shadow: 0 0 28px #22b8ff66; }
+  /* Mientras se descifra, las letras sin resolver van en azul tenue */
+  .ch:global(.scr) { color: transparent; text-shadow: none; }
+  .ch:global(.scr)::after { content: attr(data-s); position: absolute; left: 50%; top: 0; transform: translateX(-50%); color: #2f6bff; opacity: .75; }
+  .caret { display: inline-block; width: .08em; height: .85em; margin-left: .08em; vertical-align: -.05em; background: var(--cyan); box-shadow: 0 0 14px var(--cyan); animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+</style>

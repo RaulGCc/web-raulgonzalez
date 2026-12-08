@@ -79,6 +79,7 @@ const es: Content = {
       { icon: 'search', title: 'Nuevas tecnologías', text: 'Me gusta aprender las nuevas tecnologías: me intereso por lo que va saliendo y lo pruebo en mis propios proyectos.' },
     ],
   },
+  slogan: { lead: 'Si se repite,', accent: 'lo automatizo' },
   techGroups: ['Lenguajes', 'Entornos y programas', 'Datos, sistemas y cloud', 'Control de versiones e IA'],
   experience: [
     {

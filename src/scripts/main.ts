@@ -124,6 +124,36 @@ function ticker() {
   b.addEventListener('click', () => { box.classList.toggle('paused'); sync(); });
 }
 
+/* ---------- Eslogan que se descifra letra a letra ---------- */
+function slogan() {
+  const el = $('#slogan');
+  if (!el) return;
+  const chars = Array.from(el.querySelectorAll<HTMLElement>('.ch'));
+  const finals = chars.map((c) => c.textContent ?? '');
+  if (reduced) return; // con «reducir movimiento» se ve la frase directamente
+  const pool = '!<>-_\/[]{}=+*^?#01';
+  const rnd = () => pool[Math.floor(Math.random() * pool.length)];
+  // La letra real sigue ocupando su sitio (transparente) y el símbolo se dibuja encima
+  const scramble = () => chars.forEach((c, i) => { if (finals[i].trim()) { c.dataset.s = rnd(); c.classList.add('scr'); } });
+  scramble();
+  // Empieza cuando el eslogan se ve en pantalla (IntersectionObserver no depende del cálculo de alturas)
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    let frame = 0;
+    const timer = window.setInterval(() => {
+      frame++;
+      chars.forEach((c, i) => {
+        if (!finals[i].trim()) return;
+        if (frame > i * 2 + 8) c.classList.remove('scr');
+        else c.dataset.s = rnd();
+      });
+      if (frame > chars.length * 2 + 10) clearInterval(timer);
+    }, 45);
+  }, { threshold: 0.35 });
+  io.observe(el);
+}
+
 /* ---------- Copiar email ---------- */
 function copyEmail() {
   const b = $<HTMLButtonElement>('#cpy');
@@ -170,8 +200,13 @@ counters();
 menu();
 ticker();
 copyEmail();
+slogan();
 easterEgg();
 const edu = $('#edu');
 if (edu) initCarousel(edu);
 const pic = $('#pic');
 if (pic) initLens(pic);
+
+// Recalcula las posiciones de scroll cuando ya han cargado fuentes e imágenes
+addEventListener('load', () => ScrollTrigger.refresh());
+document.fonts?.ready.then(() => ScrollTrigger.refresh());

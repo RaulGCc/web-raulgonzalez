@@ -96,6 +96,8 @@ export interface Content {
     skillsTitle: string;
     skills: { icon: 'bolt' | 'team' | 'spark' | 'search'; title: string; text: string }[];
   };
+  /** Eslogan antes de contacto: `lead` en blanco y `accent` en cian */
+  slogan: { lead: string; accent: string };
   techGroups: string[];
   experience: Experience[];
   education: Study[];
