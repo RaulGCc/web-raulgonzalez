@@ -107,11 +107,6 @@ const en: Content = {
       skills: ['Networking', 'Windows Server', 'Linux', 'Hardware', 'Servers'],
     },
     {
-      title: 'Occupational risk prevention', level: 'Complementary training · 50 h', place: 'Los Boscos, Logroño · 2023 – 2024', photoLabel: 'Photo · safety course',
-      details: 'A 50-hour course on workplace risk prevention: spotting hazards, working safely and knowing how to act after an accident.',
-      skills: ['Workplace safety', '50 hours'],
-    },
-    {
       title: 'Languages and more', level: 'Native Spanish · Intermediate English', place: 'Driving licence (B)', photoLabel: 'Erasmus in Imola', photo: 'itoo-imola.webp',
       details: 'Native Spanish and intermediate English, which I used every day working in Italy during my Erasmus+ at iToo. I hold a B driving licence.',
       skills: ['Native Spanish', 'Intermediate English', 'Erasmus+ Italy', 'B licence'],

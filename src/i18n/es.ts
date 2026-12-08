@@ -107,11 +107,6 @@ const es: Content = {
       skills: ['Redes', 'Windows Server', 'Linux', 'Hardware', 'Servidores'],
     },
     {
-      title: 'Prevención de riesgos laborales', level: 'Formación complementaria · 50 h', place: 'Los Boscos, Logroño · 2023 – 2024', photoLabel: 'Foto · curso de PRL',
-      details: 'Curso de 50 horas sobre prevención de riesgos en el puesto de trabajo: identificar peligros, trabajar con seguridad y saber cómo actuar ante un accidente.',
-      skills: ['Seguridad laboral', '50 horas'],
-    },
-    {
       title: 'Idiomas y otros', level: 'Español nativo · Inglés nivel medio', place: 'Permiso de conducir B', photoLabel: 'Erasmus en Imola', photo: 'itoo-imola.webp',
       details: 'Español nativo e inglés de nivel medio, que usé a diario trabajando en Italia durante el Erasmus+ en iToo. Tengo permiso de conducir B.',
       skills: ['Español nativo', 'Inglés medio', 'Erasmus+ Italia', 'Permiso B'],
