@@ -30,7 +30,7 @@ export const techGroups: Tech[][] = [
   ],
   [
     { name: 'MySQL', icon: 'mysql/mysql-original', tone: '#4ea3d6' },
-    { name: 'SQL Server', icon: 'microsoftsqlserver/microsoftsqlserver-original' },
+    { name: 'SQL Server', icon: 'custom:sqlserver' },
     { name: 'DynamoDB', icon: 'dynamodb/dynamodb-original' },
     { name: 'AWS', icon: 'amazonwebservices/amazonwebservices-plain-wordmark' },
     { name: 'Docker', icon: 'docker/docker-original' },
