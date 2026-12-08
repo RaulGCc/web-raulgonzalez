@@ -1,80 +1,111 @@
 /**
- * Retrato de partículas: lee /img/retrato.png (luminancia + máscara en alfa)
- * y coloca un píxel azul por punto; los píxeles huyen del cursor.
+ * Foto que se deshace en píxeles: al pasar el ratón (o tocar en móvil) la foto
+ * se rompe en bloques con sus colores reales, que huyen del cursor; al salir
+ * vuelven a su sitio y la foto reaparece.
  */
-interface P { x: number; y: number; tx: number; ty: number; vx: number; vy: number; c: string; s: number }
+interface P { x: number; y: number; tx: number; ty: number; vx: number; vy: number; c: string }
 
-export function initParticles(cv: HTMLCanvasElement, reduced: boolean): void {
-  const cx = cv.getContext('2d');
-  if (!cx) return;
+export function initParticles(pic: HTMLElement): void {
+  // Solo se mueve cuando la persona pasa el ratón o toca: por eso funciona también con «reducir movimiento»
+  const img = pic.querySelector<HTMLImageElement>('#photo');
+  const cv = pic.querySelector<HTMLCanvasElement>('#cv');
+  const cx = cv?.getContext('2d');
+  if (!img || !cv || !cx) return;
+
   let P: P[] = [];
-  let W = 0, H = 0, mx = -999, my = -999, raf = 0, visible = true;
-  let data: ImageData | null = null;
+  let W = 0, H = 0, size = 4, mx = -999, my = -999, raf = 0;
+  let broken = false, touchTimer = 0;
 
-  const img = new Image();
-  img.onload = () => {
-    const o = document.createElement('canvas');
-    o.width = img.width; o.height = img.height;
-    const g = o.getContext('2d');
-    if (!g) return;
-    g.drawImage(img, 0, 0);
-    data = g.getImageData(0, 0, o.width, o.height);
-    size();
-    if (reduced) draw();
-  };
-  img.src = '/img/retrato.png';
-
-  function targets(): [number, number, string, number][] {
-    if (!data) return [];
-    const { width: iw, height: ih, data: d } = data;
-    const sc = Math.min(W / iw, H / ih), ox = (W - iw * sc) / 2, oy = H - ih * sc;
-    const st = W < 500 ? 1.9 : 1.5;
-    const out: [number, number, string, number][] = [];
-    for (let y = 0; y < ih; y += st) for (let x = 0; x < iw; x += st) {
-      const i = (Math.floor(y) * iw + Math.floor(x)) * 4;
-      if (d[i + 3] < 128) continue;
-      const t = d[i] / 255;
-      out.push([ox + x * sc, oy + y * sc, `rgba(${Math.round(30 + t * 200)},${Math.round(80 + t * 170)},255,${(0.28 + t * 0.72).toFixed(2)})`, Math.max(1.6, sc * st * 0.62)]);
-    }
-    return out;
-  }
-
-  function size() {
-    const r = cv.getBoundingClientRect(), dp = Math.min(2, devicePixelRatio || 1);
+  function build() {
+    if (!img!.complete || !img!.naturalWidth) return;
+    const r = pic.getBoundingClientRect(), dp = Math.min(2, devicePixelRatio || 1);
     W = r.width; H = r.height;
-    cv.width = W * dp; cv.height = H * dp;
+    cv!.width = W * dp; cv!.height = H * dp;
     cx!.setTransform(dp, 0, 0, dp, 0, 0);
-    P = targets().map(([tx, ty, c, s], i) => {
-      const old = P[i];
-      return { x: old ? old.x : Math.random() * W, y: old ? old.y : Math.random() * H, tx, ty, vx: 0, vy: 0, c, s };
-    });
-    if (reduced) P.forEach((p) => { p.x = p.tx; p.y = p.ty; });
+    // misma colocación que object-fit: contain + abajo centrado
+    const iw = img!.naturalWidth, ih = img!.naturalHeight;
+    const sc = Math.min(W / iw, H / ih), dw = iw * sc, dh = ih * sc, ox = (W - dw) / 2, oy = H - dh;
+    size = Math.max(4, Math.round(Math.min(dw, dh) / (W < 500 ? 55 : 80)));
+    const cols = Math.ceil(dw / size), rows = Math.ceil(dh / size);
+    const o = document.createElement('canvas');
+    o.width = cols; o.height = rows;
+    const g = o.getContext('2d', { willReadFrequently: true });
+    if (!g) return;
+    g.drawImage(img!, 0, 0, cols, rows);
+    const d = g.getImageData(0, 0, cols, rows).data;
+    P = [];
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+      const i = (y * cols + x) * 4;
+      if (d[i + 3] < 120) continue;
+      const tx = ox + x * size, ty = oy + y * size;
+      P.push({ x: tx, y: ty, tx, ty, vx: 0, vy: 0, c: `rgb(${d[i]},${d[i + 1]},${d[i + 2]})` });
+    }
   }
 
-  function draw(t = 0) {
-    cx!.clearRect(0, 0, W, H);
+  function burst() {
     for (const p of P) {
-      const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
-      if (d2 < 6400) { const f = ((6400 - d2) / 6400) * 3.2, d = Math.sqrt(d2) || 1; p.vx += (dx / d) * f; p.vy += (dy / d) * f; }
-      p.vx += (p.tx - p.x) * 0.045; p.vy += (p.ty - p.y) * 0.045;
-      p.vx *= 0.82; p.vy *= 0.82; p.x += p.vx; p.y += p.vy;
-      cx!.fillStyle = p.c; cx!.fillRect(p.x, p.y, p.s, p.s);
-    }
-    if (!reduced) {
-      const sy = ((t / 14) % (H + 60)) - 30;
-      cx!.fillStyle = 'rgba(90,169,255,.08)'; cx!.fillRect(0, sy, W, 2);
+      const dx = p.x - mx, dy = p.y - my, dist = Math.hypot(dx, dy) || 1;
+      const f = Math.max(0, 1 - dist / (W * 0.6)) * 14 + Math.random() * 3;
+      p.vx += (dx / dist) * f + (Math.random() - 0.5) * 4;
+      p.vy += (dy / dist) * f + (Math.random() - 0.5) * 4;
     }
   }
 
-  function loop(t: number) { draw(t); raf = visible ? requestAnimationFrame(loop) : 0; }
+  function frame() {
+    cx!.clearRect(0, 0, W, H);
+    let moving = 0;
+    for (const p of P) {
+      if (broken) {
+        const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy, R = W * 0.22;
+        if (d2 < R * R) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * 2.4; p.vx += (dx / d) * f; p.vy += (dy / d) * f; }
+        p.vx += (p.tx - p.x) * 0.012; p.vy += (p.ty - p.y) * 0.012;
+        p.vx *= 0.9; p.vy *= 0.9;
+      } else {
+        p.vx += (p.tx - p.x) * 0.08; p.vy += (p.ty - p.y) * 0.08;
+        p.vx *= 0.78; p.vy *= 0.78;
+      }
+      p.x += p.vx; p.y += p.vy;
+      moving += Math.abs(p.x - p.tx) + Math.abs(p.y - p.ty);
+      cx!.fillStyle = p.c;
+      cx!.fillRect(p.x, p.y, size - 1, size - 1);
+    }
+    // Recompuesta: vuelve la foto y se para la animación
+    if (!broken && moving / Math.max(1, P.length) < 0.4) {
+      img!.style.opacity = '1';
+      cx!.clearRect(0, 0, W, H);
+      raf = 0;
+      return;
+    }
+    raf = requestAnimationFrame(frame);
+  }
 
-  cv.addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; if (reduced) draw(); });
-  cv.addEventListener('pointerleave', () => { mx = my = -999; if (reduced) draw(); });
-  new ResizeObserver(() => { size(); if (reduced) draw(); }).observe(cv);
-  // Pausa la animación cuando el retrato no se ve (ahorra batería)
-  new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
-    if (visible && !reduced && !raf) raf = requestAnimationFrame(loop);
-  }).observe(cv);
-  if (!reduced) raf = requestAnimationFrame(loop);
+  const start = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  const setPointer = (e: PointerEvent) => { const r = pic.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; };
+
+  function breakApart(e: PointerEvent) {
+    if (!P.length) build();
+    setPointer(e);
+    if (!broken) {
+      broken = true;
+      P.forEach((p) => { if (!raf) { p.x = p.tx; p.y = p.ty; } });
+      img!.style.opacity = '0';
+      burst();
+    }
+    start();
+  }
+  function rebuild() { broken = false; mx = my = -999; start(); }
+
+  pic.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') breakApart(e); });
+  pic.addEventListener('pointermove', (e) => { if (broken) setPointer(e); });
+  pic.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') rebuild(); });
+  // En pantallas táctiles: tocar rompe la foto y se recompone sola
+  pic.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse') return;
+    breakApart(e);
+    clearTimeout(touchTimer);
+    touchTimer = window.setTimeout(rebuild, 1400);
+  });
+
+  if (img.complete) build(); else img.addEventListener('load', build, { once: true });
+  new ResizeObserver(() => { if (!broken) build(); }).observe(pic);
 }

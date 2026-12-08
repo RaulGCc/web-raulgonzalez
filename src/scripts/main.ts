@@ -173,5 +173,5 @@ copyEmail();
 easterEgg();
 const edu = $('#edu');
 if (edu) initCarousel(edu);
-const cv = $<HTMLCanvasElement>('#cv');
-if (cv) initParticles(cv, reduced);
+const pic = $('#pic');
+if (pic) initParticles(pic);
