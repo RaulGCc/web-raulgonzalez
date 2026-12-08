@@ -76,7 +76,7 @@ const en: Content = {
       { icon: 'bolt', title: 'Fast learner', text: 'I get up to speed with new tools quickly and I am not afraid of the unknown.' },
       { icon: 'team', title: 'Team player and self-starter', text: 'I coordinate well with others and can also get work done on my own.' },
       { icon: 'spark', title: 'Positive attitude', text: 'Challenges motivate me and I try to bring good energy to the team.' },
-      { icon: 'search', title: 'Curiosity', text: 'I like understanding how things work inside and finding ways to improve them.' },
+      { icon: 'search', title: 'New technologies', text: 'I love learning new technologies: I keep up with what comes out and try it in my own projects.' },
     ],
   },
   techGroups: ['Languages', 'IDEs and tools', 'Data, systems and cloud', 'Version control and AI'],

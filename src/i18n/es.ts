@@ -76,7 +76,7 @@ const es: Content = {
       { icon: 'bolt', title: 'Aprendo rápido', text: 'Me pongo al día con herramientas nuevas en poco tiempo y sin miedo a lo que no conozco.' },
       { icon: 'team', title: 'En equipo y por mi cuenta', text: 'Sé coordinarme con otros y también sacar trabajo adelante de forma autónoma.' },
       { icon: 'spark', title: 'Actitud positiva', text: 'Me motivan los retos y procuro contagiar buen ambiente al equipo.' },
-      { icon: 'search', title: 'Curiosidad', text: 'Me gusta entender cómo funcionan las cosas por dentro y buscar formas de mejorarlas.' },
+      { icon: 'search', title: 'Nuevas tecnologías', text: 'Me gusta aprender las nuevas tecnologías: me intereso por lo que va saliendo y lo pruebo en mis propios proyectos.' },
     ],
   },
   techGroups: ['Lenguajes', 'Entornos y programas', 'Datos, sistemas y cloud', 'Control de versiones e IA'],
