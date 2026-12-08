@@ -35,7 +35,7 @@ h3 { font: 700 22px/1.2 var(--hd); margin: 0 0 8px; }
 .btn.solid { background: var(--acc); }
 .card { background: var(--bg2); border: 1px solid var(--line); border-radius: 18px; padding: 24px; transition: border-color .3s, transform .3s; }
 .card:hover { border-color: #2f6bff99; transform: translateY(-4px); }
-.tg { display: inline-block; font-size: 13px; color: var(--acc2); border: 1px solid #1e3a7a; border-radius: 99px; padding: 2px 10px; margin-bottom: 12px; }
+.tg { display: inline-block; font-size: 13px; color: var(--acc2); border: 1px solid #1e3a7a; border-radius: 6px; padding: 3px 10px; margin-bottom: 12px; }
 .ph { border: 1px dashed #2a3d72 !important; background: repeating-linear-gradient(135deg, #0a1022 0 12px, #0c142b 12px 24px); }
 .note { font-size: 13px; color: var(--mut); margin-top: 18px; }
 
