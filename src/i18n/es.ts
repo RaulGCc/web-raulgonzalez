@@ -61,11 +61,22 @@ const es: Content = {
   },
   about: {
     html: 'Soy <em>constante y autosuficiente</em>, aprendo rápido y me apasiona programar. Empecé en sistemas microinformáticos y redes, reparando equipos y gestionando inventarios, y ahora estudio <em>Desarrollo de Aplicaciones Multiplataforma</em> en Logroño. Me gusta convertir tareas repetitivas en sistemas que funcionan solos.',
-    stats: [
-      { value: 4, label: 'experiencias en empresa' },
-      { value: 400, suffix: 'K', label: 'visualizaciones con vídeos IA' },
-      { value: 2, label: 'ciclos de FP' },
-      { value: 120, label: 'vídeos generados' },
+    lookingTitle: 'Qué busco',
+    lookingStatus: 'Disponible desde junio de 2027',
+    lookingText: 'Mi primer empleo como desarrollador al terminar el DAM, en un equipo donde pueda seguir aprendiendo y aportar desde el primer día.',
+    lookingTags: ['Apps multiplataforma', 'APIs y backend', 'Automatización con IA'],
+    pathTitle: 'Mi recorrido',
+    path: [
+      { when: '2023 – 2025', title: 'Sistemas y redes', text: 'Grado medio en Los Boscos: hardware, redes y servidores.' },
+      { when: '2025', title: 'Erasmus+ en Italia', text: 'Un mes en iToo (Imola) manteniendo equipos e inventario.' },
+      { when: '2025 – hoy', title: 'Desarrollo de aplicaciones', text: 'DAM en Jesuitas y prácticas programando en Joostech y Welltech.' },
+    ],
+    skillsTitle: 'Cómo trabajo',
+    skills: [
+      { icon: 'bolt', title: 'Aprendo rápido', text: 'Me pongo al día con herramientas nuevas en poco tiempo y sin miedo a lo que no conozco.' },
+      { icon: 'team', title: 'En equipo y por mi cuenta', text: 'Sé coordinarme con otros y también sacar trabajo adelante de forma autónoma.' },
+      { icon: 'spark', title: 'Actitud positiva', text: 'Me motivan los retos y procuro contagiar buen ambiente al equipo.' },
+      { icon: 'search', title: 'Curiosidad', text: 'Me gusta entender cómo funcionan las cosas por dentro y buscar formas de mejorarlas.' },
     ],
   },
   techGroups: ['Lenguajes', 'Entornos y programas', 'Datos, sistemas y cloud', 'Control de versiones e IA'],

@@ -61,11 +61,22 @@ const en: Content = {
   },
   about: {
     html: "I'm <em>consistent and self-driven</em>, I learn fast and I love programming. I started in IT systems and networks, repairing equipment and managing inventories, and I'm now studying <em>Multiplatform Application Development</em> in Logroño, Spain. I like turning repetitive work into systems that run on their own.",
-    stats: [
-      { value: 4, label: 'company experiences' },
-      { value: 400, suffix: 'K', label: 'views on AI videos' },
-      { value: 2, label: 'vocational degrees' },
-      { value: 120, label: 'videos generated' },
+    lookingTitle: "What I'm looking for",
+    lookingStatus: 'Available from June 2027',
+    lookingText: 'My first job as a developer once I finish my degree, in a team where I can keep learning and contribute from day one.',
+    lookingTags: ['Multiplatform apps', 'APIs and backend', 'AI automation'],
+    pathTitle: 'My path',
+    path: [
+      { when: '2023 – 2025', title: 'Systems and networks', text: 'Intermediate degree at Los Boscos: hardware, networks and servers.' },
+      { when: '2025', title: 'Erasmus+ in Italy', text: 'A month at iToo (Imola) looking after hardware and inventory.' },
+      { when: '2025 – now', title: 'Application development', text: 'Higher degree at Jesuitas and internships coding at Joostech and Welltech.' },
+    ],
+    skillsTitle: 'How I work',
+    skills: [
+      { icon: 'bolt', title: 'Fast learner', text: 'I get up to speed with new tools quickly and I am not afraid of the unknown.' },
+      { icon: 'team', title: 'Team player and self-starter', text: 'I coordinate well with others and can also get work done on my own.' },
+      { icon: 'spark', title: 'Positive attitude', text: 'Challenges motivate me and I try to bring good energy to the team.' },
+      { icon: 'search', title: 'Curiosity', text: 'I like understanding how things work inside and finding ways to improve them.' },
     ],
   },
   techGroups: ['Languages', 'IDEs and tools', 'Data, systems and cloud', 'Version control and AI'],

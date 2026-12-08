@@ -85,7 +85,17 @@ export interface Content {
     hobbies: string;
     contact: string;
   };
-  about: { html: string; stats: { value: number; suffix?: string; label: string }[] };
+  about: {
+    html: string;
+    lookingTitle: string;
+    lookingStatus: string;
+    lookingText: string;
+    lookingTags: string[];
+    pathTitle: string;
+    path: { when: string; title: string; text: string }[];
+    skillsTitle: string;
+    skills: { icon: 'bolt' | 'team' | 'spark' | 'search'; title: string; text: string }[];
+  };
   techGroups: string[];
   experience: Experience[];
   education: Study[];
