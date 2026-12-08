@@ -156,9 +156,16 @@ const es: Content = {
       description: 'Diseñada y programada por mí: animaciones con GSAP, bilingüe, accesible y rápida.',
       stack: ['Astro', 'TypeScript', 'GSAP'],
     },
-    // TODO: sustituir por los proyectos reales del DAM
-    { title: 'Proyecto DAM 1', size: 'w', kind: 'placeholder', description: 'Pendiente: nombre, qué hace y tecnología.', stack: ['Kotlin'] },
-    { title: 'Proyecto DAM 2', size: 'w', kind: 'placeholder', description: 'Pendiente: nombre, qué hace y tecnología.', stack: ['Java'] },
+    {
+      title: 'Gestión de biblioteca', size: 'w', status: 'Proyecto de 1.º de DAM',
+      description: 'Aplicación web para gestionar una biblioteca: control del stock de cada libro, buscador, y listado de los libros más comprados.',
+      stack: ['PHP', 'HTML', 'CSS'],
+    },
+    {
+      title: 'ERP para autoescuela', size: 'w', status: 'Proyecto de 2.º de DAM · en desarrollo',
+      description: 'ERP completo para una autoescuela con intranet: el alumno y el profesor tienen cada uno su propio panel, y desde la gestión se controla la flota de vehículos y el resto del día a día de la autoescuela.',
+      stack: ['ERP', 'Intranet', 'Gestión de flota'],
+    },
   ],
   hobbies: [
     { title: 'Fútbol sala', caption: 'Jugador del ADL, el equipo de mi pueblo', photo: 'futbol-adl.webp', position: 'center 45%' },

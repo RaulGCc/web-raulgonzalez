@@ -156,8 +156,16 @@ const en: Content = {
       description: 'Designed and built by me: GSAP animations, bilingual, accessible and fast.',
       stack: ['Astro', 'TypeScript', 'GSAP'],
     },
-    { title: 'DAM project 1', size: 'w', kind: 'placeholder', description: 'To fill in: name, what it does and stack.', stack: ['Kotlin'] },
-    { title: 'DAM project 2', size: 'w', kind: 'placeholder', description: 'To fill in: name, what it does and stack.', stack: ['Java'] },
+    {
+      title: 'Library management', size: 'w', status: '1st-year DAM project',
+      description: 'Web app to run a library: stock control for every book, a search engine and a list of the best-selling titles.',
+      stack: ['PHP', 'HTML', 'CSS'],
+    },
+    {
+      title: 'Driving school ERP', size: 'w', status: '2nd-year DAM project · in progress',
+      description: 'A full ERP for a driving school with an intranet: students and instructors each get their own dashboard, and the back office manages the vehicle fleet and the rest of the day-to-day work.',
+      stack: ['ERP', 'Intranet', 'Fleet management'],
+    },
   ],
   hobbies: [
     { title: 'Futsal', caption: 'Player at ADL, my hometown team', photo: 'futbol-adl.webp', position: 'center 45%' },

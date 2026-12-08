@@ -47,11 +47,14 @@ function scrollAnimations() {
     gsap.set('#tlf', { scaleY: 1 });
     return;
   }
-  ScrollTrigger.batch('.rv', {
-    start: 'top 88%',
-    once: true,
-    onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out' }),
-  });
+  // Revelado: IntersectionObserver funciona aunque se salte de golpe a una sección
+  const io = new IntersectionObserver((entries) => {
+    const shown = entries.filter((e) => e.isIntersecting).map((e) => e.target);
+    if (!shown.length) return;
+    shown.forEach((el) => io.unobserve(el));
+    gsap.to(shown, { opacity: 1, y: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out' });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  $$('.rv').forEach((el) => io.observe(el));
 
   // Línea temporal: se rellena con el scroll y enciende cada punto
   const tl = $('#tl');
