@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 726" width="700" height="726">
+  <defs>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e3b19c"/><stop offset=".45" stop-color="#f7d6c5"/><stop offset="1" stop-color="#dca690"/></linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e4630"/><stop offset=".6" stop-color="#4c2f20"/><stop offset="1" stop-color="#2f1d14"/></linearGradient>
+    <linearGradient id="hood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2034"/><stop offset="1" stop-color="#0a0e1c"/></linearGradient>
+    <radialGradient id="iris" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#6e4026"/><stop offset="1" stop-color="#24140c"/></radialGradient>
+  </defs>
+  <g stroke="#140c18" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- sudadera -->
+    <path d="M-10 740 L-10 600 C40 555 120 530 200 512 L250 432 C300 474 450 474 500 432 L548 512 C624 530 690 556 712 596 L712 740 Z" fill="url(#hood)"/>
+    <!-- capucha -->
+    <path d="M192 522 C182 440 222 392 282 386 C312 432 438 432 468 386 C530 394 578 444 562 526 C522 506 472 500 440 522 L375 562 L310 522 C278 500 228 506 192 522 Z" fill="#20273e"/>
+    <!-- cuello -->
+    <path d="M304 392 L304 468 C332 500 418 500 446 468 L446 392 Z" fill="#dca690"/>
+    <path d="M304 430 C340 466 410 466 446 430 L446 468 C418 500 332 500 304 468 Z" fill="#c0897a" stroke="none"/>
+    <!-- orejas -->
+    <path d="M250 240 C222 232 212 266 220 298 C226 324 244 336 258 328 Z" fill="#e2ab95"/>
+    <path d="M498 240 C526 232 536 266 528 298 C522 324 504 336 490 328 Z" fill="#e2ab95"/>
+    <path d="M236 262 C232 280 236 300 246 312 M512 262 C516 280 512 300 502 312" fill="none" stroke="#b97f6c" stroke-width="3"/>
+    <!-- cara: alargada y con mandíbula marcada -->
+    <path d="M252 180 C246 262 254 340 290 398 C318 440 348 458 374 458 C400 458 430 440 458 398 C494 340 502 262 496 180 C468 140 280 140 252 180 Z" fill="url(#skin)"/>
+    <!-- sombra lateral de la cara -->
+    <path d="M462 210 C476 280 470 350 444 400 C470 360 492 300 490 210 Z" fill="#cf9984" stroke="none" opacity=".6"/>
+    <!-- pelo: volumen desordenado -->
+    <path d="M236 280 C206 230 202 160 226 108 C238 80 258 64 270 60 C282 30 320 6 362 6 C386 -2 420 2 444 16 C478 18 518 44 534 82 C556 104 566 150 556 196 C554 226 544 254 526 280 C520 248 512 216 500 194 C484 204 462 200 444 184 C430 200 404 206 380 196 C362 210 334 208 316 194 C300 206 280 204 268 192 C258 214 248 246 244 276 Z" fill="url(#hair)"/>
+    <!-- puntas sueltas -->
+    <path d="M226 108 C214 96 212 84 220 72 C226 90 236 96 244 96 M534 82 C548 72 562 74 570 84 C556 86 548 94 546 104 M444 16 C456 2 474 -2 490 6 C474 10 466 16 462 26" fill="url(#hair)"/>
+  </g>
+  <!-- mechones (textura) -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M268 192 C276 160 300 136 330 126 M316 194 C326 160 352 140 382 134 M380 196 C392 164 420 146 450 146 M444 184 C462 164 488 160 506 172" stroke="#24150e" stroke-width="5"/>
+    <path d="M262 112 C300 70 360 52 420 60 M286 150 C330 112 400 100 470 120 M300 84 C340 56 400 46 460 66 M470 92 C500 104 522 126 532 150" stroke="#8a5a3c" stroke-width="5" opacity=".75"/>
+    <path d="M250 200 C246 170 248 140 258 118 M520 200 C526 170 526 140 516 116" stroke="#24150e" stroke-width="4"/>
+  </g>
+  <!-- cejas gruesas y rectas -->
+  <path d="M280 214 C298 200 332 196 360 204 L358 220 C332 214 304 216 284 226 Z" fill="#24150e"/>
+  <path d="M468 214 C450 200 416 196 388 204 L390 220 C416 214 444 216 464 226 Z" fill="#24150e"/>
+  <!-- sombra bajo cejas (ojos hundidos) -->
+  <path d="M290 230 C310 222 340 222 356 232 M392 232 C408 222 438 222 458 230" fill="none" stroke="#c98f7c" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+  <!-- ojos -->
+  <g stroke="#140c18" stroke-width="3">
+    <path d="M294 246 C308 232 336 230 352 244 C338 254 308 256 294 246 Z" fill="#f8f2ee"/>
+    <path d="M396 244 C412 230 440 232 454 246 C440 256 410 254 396 244 Z" fill="#f8f2ee"/>
+  </g>
+  <circle cx="323" cy="244" r="9.5" fill="url(#iris)"/><circle cx="425" cy="244" r="9.5" fill="url(#iris)"/>
+  <circle cx="323" cy="244" r="4.5" fill="#0e0806"/><circle cx="425" cy="244" r="4.5" fill="#0e0806"/>
+  <circle cx="326.5" cy="240.5" r="2.6" fill="#fff"/><circle cx="428.5" cy="240.5" r="2.6" fill="#fff"/>
+  <path d="M292 246 C306 230 338 228 354 243 M394 243 C410 228 442 230 456 246" fill="none" stroke="#140c18" stroke-width="5" stroke-linecap="round"/>
+  <path d="M300 262 C314 268 334 268 348 260 M400 260 C414 268 434 268 448 262" fill="none" stroke="#c98f7c" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <!-- nariz larga y recta -->
+  <path d="M368 250 C366 280 362 302 356 318" fill="none" stroke="#c48b77" stroke-width="5" stroke-linecap="round"/>
+  <path d="M352 318 C362 330 386 330 396 318" fill="none" stroke="#a8705f" stroke-width="4.5" stroke-linecap="round"/>
+  <ellipse cx="376" cy="314" rx="12" ry="7" fill="#f8dccd" opacity=".7"/>
+  <!-- boca -->
+  <path d="M340 364 C352 356 366 356 374 360 C382 356 396 356 408 364 C394 368 354 368 340 364 Z" fill="#c4817a"/>
+  <path d="M340 364 C356 382 392 382 408 364 C394 370 354 370 340 364 Z" fill="#d6958c"/>
+  <path d="M340 364 C356 369 392 369 408 364" fill="none" stroke="#7e4540" stroke-width="3" stroke-linecap="round"/>
+  <!-- barbilla -->
+  <path d="M358 430 C368 436 380 436 390 430" fill="none" stroke="#c48b77" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <!-- cremallera y cordones -->
+  <path d="M375 562 L375 740" stroke="#5c6480" stroke-width="5"/>
+  <rect x="367" y="562" width="16" height="36" rx="3" fill="#a1a9c2"/>
+  <path d="M326 536 C322 590 328 642 320 694 M424 536 C430 590 422 642 432 694" fill="none" stroke="#343c58" stroke-width="7" stroke-linecap="round"/>
+  <!-- luz de borde cian, a juego con la web -->
+  <path d="M556 196 C554 226 544 254 526 280 M494 220 C500 290 488 356 452 404 M548 512 C624 530 690 556 712 596 M562 526 C578 444 530 394 468 386" fill="none" stroke="#22b8ff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+</svg>

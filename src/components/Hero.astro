@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import portrait from '../assets/retrato.webp';
-import pixel from '../assets/retrato-pixel.png';
+import pixel from '../assets/retrato-personaje.svg';
 import type { Content } from '../i18n';
 interface Props { t: Content }
 const { t } = Astro.props;
@@ -46,7 +46,7 @@ const { t } = Astro.props;
   .pic:global(.on) { --r: clamp(90px, 11vw, 150px); }
   .pic :global(.photo), .pix { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
   .pic :global(.photo) { filter: drop-shadow(0 0 1px #5aa9ff99) drop-shadow(0 0 24px #2f6bff55); }
-  .pix { image-rendering: pixelated; pointer-events: none; -webkit-mask: radial-gradient(circle var(--r) at var(--x) var(--y), #000 calc(100% - 2px), transparent); mask: radial-gradient(circle var(--r) at var(--x) var(--y), #000 calc(100% - 2px), transparent); }
+  .pix { pointer-events: none; -webkit-mask: radial-gradient(circle var(--r) at var(--x) var(--y), #000 calc(100% - 2px), transparent); mask: radial-gradient(circle var(--r) at var(--x) var(--y), #000 calc(100% - 2px), transparent); }
   .ring { position: absolute; left: var(--x); top: var(--y); width: calc(var(--r) * 2); height: calc(var(--r) * 2); transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid var(--cyan); box-shadow: 0 0 18px #22b8ff88, inset 0 0 18px #22b8ff44; pointer-events: none; opacity: 0; transition: opacity .3s; }
   .pic:global(.on) .ring { opacity: 1; }
   .pic::after { content: ''; position: absolute; inset: auto 0 0; height: 18%; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
